@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Все курсы - CodeLearn{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 60px 0;">
+    <div class="container">
+        <h1>Все курсы</h1>
+        <p class="lead">Выбери курс и начни обучение прямо сейчас</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="content-wrapper">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="btn-group" role="group">
+                    <a href="?difficulty=beginner" class="btn btn-outline-primary">Начальный</a>
+                    <a href="?difficulty=intermediate" class="btn btn-outline-primary">Средний</a>
+                    <a href="?difficulty=advanced" class="btn btn-outline-primary">Продвинутый</a>
+                    <a href="{% url 'courses' %}" class="btn btn-outline-secondary">Все</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for course in courses %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card course-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">{{ course.title }}</h5>
+                            <span class="badge badge-difficulty 
+                                {% if course.difficulty == 'beginner' %}bg-success
+                                {% elif course.difficulty == 'intermediate' %}bg-warning text-dark
+                                {% else %}bg-danger{% endif %}">
+                                {{ course.get_difficulty_display }}
+                            </span>
+                        </div>
+                        <p class="text-muted mb-2">
+                            <i class="bi bi-code-square"></i> {{ course.language.name }} {{ course.language.icon }}
+                        </p>
+                        <p class="card-text">{{ course.description|truncatewords:20 }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <small class="text-muted">
+                                <i class="bi bi-book"></i> {{ course.lessons.count }} уроков
+                            </small>
+                            <a href="{% url 'course_detail' course.slug %}" class="btn btn-primary">
+                                Подробнее <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="bi bi-info-circle"></i> Курсы пока не добавлены
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

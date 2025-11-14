@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Выход - CodeLearn{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="content-wrapper text-center">
+                <h2 class="mb-4">Выход из аккаунта</h2>
+                <p class="lead">Вы уверены, что хотите выйти?</p>
+                
+                <form method="post" action="{% url 'account_logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-box-arrow-right"></i> Да, выйти
+                    </button>
+                    <a href="{% url 'home' %}" class="btn btn-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

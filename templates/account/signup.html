@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load socialaccount %}
+
+{% block title %}Регистрация - CodeLearn{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="content-wrapper">
+                <h2 class="text-center mb-4">Регистрация</h2>
+                
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    {% for field, errors in form.errors.items %}
+                        {% for error in errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <form method="post" action="{% url 'account_signup' %}">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label">Имя пользователя</label>
+                        <input type="text" name="username" class="form-control" id="id_username" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_email" class="form-label">Email (необязательно)</label>
+                        <input type="email" name="email" class="form-control" id="id_email">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_password1" class="form-label">Пароль</label>
+                        <input type="password" name="password1" class="form-control" id="id_password1" required>
+                        <small class="text-muted">Минимум 8 символов</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_password2" class="form-label">Подтверждение пароля</label>
+                        <input type="password" name="password2" class="form-control" id="id_password2" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                        <i class="bi bi-person-plus"></i> Зарегистрироваться
+                    </button>
+                </form>
+
+                <div class="text-center mb-3">
+                    <span class="text-muted">или</span>
+                </div>
+
+                <a href="{% provider_login_url 'google' %}" class="btn btn-outline-danger w-100 mb-3">
+                    <i class="bi bi-google"></i> Регистрация через Google
+                </a>
+
+                <hr>
+
+                <div class="text-center">
+                    <p>
+                        Уже есть аккаунт? <a href="{% url 'account_login' %}">Войти</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

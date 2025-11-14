@@ -1,0 +1,8 @@
+Django
+psycopg2-binary
+djangorestframework
+django-cors-headers
+python-decouple
+dj-database-url
+django-allauth
+pillow

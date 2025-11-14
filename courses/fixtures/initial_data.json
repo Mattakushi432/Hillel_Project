@@ -1,0 +1,162 @@
+[
+  {
+    "model": "courses.programminglanguage",
+    "pk": 1,
+    "fields": {
+      "name": "Python",
+      "slug": "python",
+      "description": "Простой и мощный язык программирования для начинающих и профессионалов",
+      "icon": "🐍"
+    }
+  },
+  {
+    "model": "courses.programminglanguage",
+    "pk": 2,
+    "fields": {
+      "name": "JavaScript",
+      "slug": "javascript",
+      "description": "Язык программирования для веб-разработки",
+      "icon": "📜"
+    }
+  },
+  {
+    "model": "courses.programminglanguage",
+    "pk": 3,
+    "fields": {
+      "name": "TypeScript",
+      "slug": "typescript",
+      "description": "JavaScript с типизацией для больших проектов",
+      "icon": "📘"
+    }
+  },
+  {
+    "model": "courses.programminglanguage",
+    "pk": 4,
+    "fields": {
+      "name": "Java",
+      "slug": "java",
+      "description": "Объектно-ориентированный язык для enterprise-разработки",
+      "icon": "☕"
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 1,
+    "fields": {
+      "title": "Основы Python",
+      "slug": "python-basics",
+      "description": "Изучите основы программирования на Python с нуля. Переменные, типы данных, условия и циклы.",
+      "language": 1,
+      "difficulty": "beginner",
+      "is_published": true
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 2,
+    "fields": {
+      "title": "JavaScript для начинающих",
+      "slug": "javascript-basics",
+      "description": "Основы JavaScript и веб-программирования. Научитесь создавать интерактивные веб-страницы.",
+      "language": 2,
+      "difficulty": "beginner",
+      "is_published": true
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 1,
+    "fields": {
+      "course": 1,
+      "title": "Введение в Python",
+      "slug": "python-intro",
+      "content": "Python - это высокоуровневый язык программирования, который отличается простотой и читаемостью кода.\n\nПочему Python?\n- Простой синтаксис\n- Большое сообщество\n- Множество библиотек\n- Используется в веб-разработке, data science, машинном обучении\n\nВаша первая программа:\nprint('Hello, World!')\n\nЭта простая команда выводит текст на экран.",
+      "order": 1,
+      "duration_minutes": 15
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 2,
+    "fields": {
+      "course": 1,
+      "title": "Переменные и типы данных",
+      "slug": "python-variables",
+      "content": "Переменные - это контейнеры для хранения данных.\n\nОсновные типы данных в Python:\n\n1. Числа (int, float):\nage = 25\nprice = 19.99\n\n2. Строки (str):\nname = 'Иван'\nmessage = \"Привет, мир!\"\n\n3. Булевы значения (bool):\nis_active = True\nis_admin = False\n\n4. Списки (list):\nfruits = ['яблоко', 'банан', 'апельсин']\n\nПеременные можно изменять:\nx = 10\nx = x + 5  # теперь x равен 15",
+      "order": 2,
+      "duration_minutes": 20
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 3,
+    "fields": {
+      "course": 1,
+      "title": "Условные операторы",
+      "slug": "python-conditions",
+      "content": "Условные операторы позволяют программе принимать решения.\n\nОператор if:\nage = 18\nif age >= 18:\n    print('Вы совершеннолетний')\n\nОператор if-else:\ntemperature = 25\nif temperature > 30:\n    print('Жарко')\nelse:\n    print('Нормальная температура')\n\nОператор if-elif-else:\nscore = 85\nif score >= 90:\n    print('Отлично')\nelif score >= 70:\n    print('Хорошо')\nelse:\n    print('Нужно подтянуть')",
+      "order": 3,
+      "duration_minutes": 25
+    }
+  },
+  {
+    "model": "courses.exercise",
+    "pk": 1,
+    "fields": {
+      "lesson": 1,
+      "title": "Вывод приветствия",
+      "description": "Напишите программу, которая выводит ваше имя на экран",
+      "starter_code": "# Напишите код здесь\n",
+      "solution": "name = 'Ваше имя'\nprint(f'Привет, {name}!')",
+      "order": 1
+    }
+  },
+  {
+    "model": "courses.exercise",
+    "pk": 2,
+    "fields": {
+      "lesson": 2,
+      "title": "Работа с переменными",
+      "description": "Создайте переменные для имени, возраста и города. Выведите их на экран.",
+      "starter_code": "# Создайте переменные\nname = \nage = \ncity = \n\n# Выведите их",
+      "solution": "name = 'Иван'\nage = 25\ncity = 'Москва'\n\nprint(f'Меня зовут {name}')\nprint(f'Мне {age} лет')\nprint(f'Я живу в городе {city}')",
+      "order": 1
+    }
+  },
+  {
+    "model": "courses.exercise",
+    "pk": 3,
+    "fields": {
+      "lesson": 3,
+      "title": "Проверка возраста",
+      "description": "Напишите программу, которая проверяет, является ли человек совершеннолетним",
+      "starter_code": "age = 16\n\n# Напишите условие",
+      "solution": "age = 16\n\nif age >= 18:\n    print('Вы совершеннолетний')\nelse:\n    print('Вы несовершеннолетний')",
+      "order": 1
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 4,
+    "fields": {
+      "course": 2,
+      "title": "Введение в JavaScript",
+      "slug": "js-intro",
+      "content": "JavaScript - это язык программирования, который делает веб-страницы интерактивными.\n\nГде используется JavaScript?\n- Веб-браузеры\n- Серверы (Node.js)\n- Мобильные приложения\n- Десктопные приложения\n\nВаша первая программа:\nconsole.log('Hello, World!');\n\nЭтот код выводит сообщение в консоль браузера.",
+      "order": 1,
+      "duration_minutes": 15
+    }
+  },
+  {
+    "model": "courses.exercise",
+    "pk": 4,
+    "fields": {
+      "lesson": 4,
+      "title": "Первая программа на JS",
+      "description": "Выведите приветственное сообщение в консоль",
+      "starter_code": "// Напишите код здесь\n",
+      "solution": "console.log('Привет, JavaScript!');",
+      "order": 1
+    }
+  }
+]

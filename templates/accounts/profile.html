@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Мой профиль - CodeLearn{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-4 text-center">
+                {% if user.profile.avatar %}
+                <img src="{{ user.profile.avatar.url }}" alt="Avatar" class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                {% else %}
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 150px; height: 150px; font-size: 3rem;">
+                    {{ user.email.0|upper }}
+                </div>
+                {% endif %}
+                
+                <h3>{{ user.first_name }} {{ user.last_name }}</h3>
+                <p class="text-muted">{{ user.email }}</p>
+                
+                {% if user.profile.location %}
+                <p><i class="bi bi-geo-alt"></i> {{ user.profile.location }}</p>
+                {% endif %}
+                
+                <a href="{% url 'profile_edit' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-pencil"></i> Редактировать профиль
+                </a>
+            </div>
+            
+            <div class="col-md-8">
+                <h4 class="mb-4">Статистика обучения</h4>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h2 class="text-primary">{{ completed_count }}</h2>
+                                <p class="mb-0">Завершено уроков</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h2 class="text-success">{{ courses_in_progress.count }}</h2>
+                                <p class="mb-0">Курсов в процессе</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if user.profile.bio %}
+                <div class="mb-4">
+                    <h5>О себе</h5>
+                    <p>{{ user.profile.bio }}</p>
+                </div>
+                {% endif %}
+
+                {% if courses_in_progress %}
+                <h5 class="mb-3">Курсы в процессе</h5>
+                <div class="list-group mb-4">
+                    {% for course in courses_in_progress %}
+                    <a href="{% url 'course_detail' course.slug %}" class="list-group-item list-group-item-action">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">{{ course.title }}</h6>
+                                <small class="text-muted">{{ course.language.name }}</small>
+                            </div>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if progress %}
+                <h5 class="mb-3">Последние уроки</h5>
+                <div class="list-group">
+                    {% for p in progress|slice:":5" %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">{{ p.lesson.title }}</h6>
+                                <small class="text-muted">{{ p.lesson.course.title }}</small>
+                            </div>
+                            {% if p.completed %}
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle"></i> Завершено
+                            </span>
+                            {% else %}
+                            <span class="badge bg-warning">
+                                <i class="bi bi-clock"></i> В процессе
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
